@@ -253,7 +253,8 @@ function drawRoll(playheadBeats){
   const y = p => h - pad - ((p - lo) / (hi - lo)) * (h - 2 * pad);
 
   // Bar lines.
-  ctx.strokeStyle = "rgba(101,93,128,.25)"; ctx.lineWidth = 1;
+  const css = getComputedStyle(document.documentElement);
+  ctx.strokeStyle = css.getPropertyValue("--roll-grid").trim(); ctx.lineWidth = 1;
   const barStep = total > 160 ? 16 : 4;
   for (let b = 0; b <= total; b += barStep){
     ctx.beginPath(); ctx.moveTo(Math.round(x(b)) + .5, 4); ctx.lineTo(Math.round(x(b)) + .5, h - 4); ctx.stroke();
@@ -268,12 +269,31 @@ function drawRoll(playheadBeats){
     ctx.lineTo(Math.max(x(n.startBeats) + 1, x(n.startBeats + n.lengthBeats) - 1), py); ctx.stroke();
   }
   if (playheadBeats != null){
-    ctx.strokeStyle = "#d7a24e"; ctx.lineWidth = 1.5; ctx.lineCap = "butt";
+    ctx.strokeStyle = css.getPropertyValue("--roll-playhead").trim(); ctx.lineWidth = 1.5; ctx.lineCap = "butt";
     const px = x(playheadBeats);
     ctx.beginPath(); ctx.moveTo(px, 4); ctx.lineTo(px, h - 4); ctx.stroke();
   }
 }
 window.addEventListener("resize", () => drawRoll(null));
+
+// =========================================================================
+// Theme switch (dark is the default; the choice is remembered per browser)
+// =========================================================================
+function applyTheme(light){
+  const root = document.documentElement;
+  if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+  const label = light ? "Switch to dark theme" : "Switch to light theme";
+  $("themeToggle").setAttribute("aria-label", label);
+  $("themeToggle").title = label;
+  document.querySelector('meta[name="theme-color"]').content = light ? "#e8eef9" : "#15121f";
+  drawRoll(null);
+}
+applyTheme(document.documentElement.dataset.theme === "light");
+$("themeToggle").addEventListener("click", () => {
+  const light = document.documentElement.dataset.theme !== "light";
+  applyTheme(light);
+  try { localStorage.setItem("lumidi-theme", light ? "light" : "dark"); } catch (e) {}
+});
 
 // =========================================================================
 // Preview playback (sine synth). Loops seamlessly when Loop is on.

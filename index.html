@@ -6,6 +6,10 @@
 <title>Lumidi - image to MIDI</title>
 <meta name="description" content="Lumidi turns a photo into music: it reads an image's color and light to pick a key, then writes a melody, chord progression or arpeggio you can preview and download as MIDI.">
 <meta name="theme-color" content="#15121f">
+<script>
+  // Apply the saved theme before first paint, so light mode doesn't flash dark.
+  try { if (localStorage.getItem("lumidi-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+</script>
 <link rel="icon" href="icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
@@ -19,6 +23,10 @@
 <body>
 <div class="app">
   <header>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>
+    </button>
     <div class="eyebrow">Lumidi · image to MIDI</div>
     <h1>Turn a photo into <em>music</em>.</h1>
     <p>Drop in an image - Lumidi reads its color and light to pick a key, then writes a melody, a chord progression or an arpeggio guided by its brightness. Preview it with a sine synth, then take the MIDI file with you.</p>
